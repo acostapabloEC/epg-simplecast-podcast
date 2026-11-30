@@ -3,8 +3,7 @@ name: Weekly podcast update
 # Replaces the laptop-based Claude scheduled task `epg-podcast-weekly-update`.
 # Pull Simplecast -> build check -> commit CSV -> push (Vercel auto-deploys) -> verify -> email.
 on:
-  schedule:
-    - cron: '7 10 * * 1' # Mondays ~10:07 UTC (7:07am Argentina); off the top of the hour to avoid GitHub's delays
+  # No GitHub cron: its scheduled runs came 8-12h late. Started Mondays by Vercel Cron (elite-landing/api/start-jobs.js).
   workflow_dispatch:
 
 permissions:
